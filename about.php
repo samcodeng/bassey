@@ -8,7 +8,7 @@ require __DIR__ . '/includes/head.php';
     <section class="about-hero" aria-labelledby="about-title">
       <?php require __DIR__ . '/includes/header.php'; ?>
       <div class="about-hero-inner">
-        <div class="about-copy">
+        <div class="about-copy wow fadeInUp">
           <div class="eyebrow">Meet your Governor</div>
           <h1 id="about-title">Prince Bassey <span>Edet Otu.</span></h1>
           <p class="role">Executive Governor of Cross River State</p>
@@ -16,7 +16,7 @@ require __DIR__ . '/includes/head.php';
             A public servant whose journey from Adiabo to the National Assembly and the Government House has been shaped by a commitment to service.
           </p>
         </div>
-        <div class="portrait-stage">
+        <div class="portrait-stage wow fadeInRight" data-wow-delay="0.15s">
           <img
             class="governor-portrait"
             src="/governor.png"
@@ -30,7 +30,7 @@ require __DIR__ . '/includes/head.php';
 
     <main>
       <section class="bio" aria-labelledby="biography-title">
-        <div class="bio-grid">
+        <div class="bio-grid wow fadeInUp">
           <div>
             <div class="eyebrow">The person behind the office</div>
             <h2 id="biography-title">A life rooted in Cross River.</h2>
@@ -60,12 +60,12 @@ require __DIR__ . '/includes/head.php';
       </section>
 
       <section class="quote-band" aria-label="Governor's message">
-        <blockquote>“I joined politics not for power, but for service to humanity.”</blockquote>
+        <blockquote class="wow fadeInUp">“I joined politics not for power, but for service to humanity.”</blockquote>
         <p>Prince Bassey Edet Otu</p>
       </section>
 
       <section class="career" aria-labelledby="career-title">
-        <div class="career-heading">
+        <div class="career-heading wow fadeInUp">
           <div>
             <div class="eyebrow">Public service</div>
             <h2 id="career-title">A journey of service.</h2>
@@ -75,7 +75,7 @@ require __DIR__ . '/includes/head.php';
           </p>
         </div>
         <div class="timeline">
-          <article class="timeline-item">
+          <article class="timeline-item wow fadeInUp">
             <div class="timeline-year">2003—2011</div>
             <div>
               <h3>House of Representatives</h3>
@@ -84,7 +84,7 @@ require __DIR__ . '/includes/head.php';
               </p>
             </div>
           </article>
-          <article class="timeline-item">
+          <article class="timeline-item wow fadeInUp" data-wow-delay="0.1s">
             <div class="timeline-year">2011—2015</div>
             <div>
               <h3>Senator for Cross River South</h3>
@@ -93,7 +93,7 @@ require __DIR__ . '/includes/head.php';
               </p>
             </div>
           </article>
-          <article class="timeline-item">
+          <article class="timeline-item wow fadeInUp" data-wow-delay="0.2s">
             <div class="timeline-year">2018</div>
             <div>
               <h3>National Health Insurance Scheme</h3>
@@ -102,7 +102,7 @@ require __DIR__ . '/includes/head.php';
               </p>
             </div>
           </article>
-          <article class="timeline-item">
+          <article class="timeline-item wow fadeInUp" data-wow-delay="0.3s">
             <div class="timeline-year">2023—present</div>
             <div>
               <h3>Governor of Cross River State</h3>
@@ -112,7 +112,7 @@ require __DIR__ . '/includes/head.php';
             </div>
           </article>
         </div>
-        <p class="source-note">
+        <p class="source-note wow fadeInUp">
           Biography based on the
           <a href="https://crossriverstate.gov.ng/governor-profile" target="_blank" rel="noopener noreferrer">Cross River State Government’s governor profile</a>.
         </p>

@@ -1,0 +1,13 @@
+Options -MultiViews
+DirectoryIndex index.php
+
+RewriteEngine On
+
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+about\.php(?:[?\s]) [NC]
+RewriteRule ^about\.php$ /about [R=301,L]
+
+RewriteRule ^about/$ /about [R=301,L]
+RewriteRule ^about$ about.php [L]
