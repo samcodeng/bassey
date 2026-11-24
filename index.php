@@ -25,7 +25,7 @@ require __DIR__ . '/includes/head.php';
                   <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
-              <a class="text-action" href="#film">Discover the vision</a>
+              <a class="text-action" href="#vision">Discover the vision</a>
             </div>
           </div>
 
@@ -48,7 +48,46 @@ require __DIR__ . '/includes/head.php';
         <?php require __DIR__ . '/includes/footer.php'; ?>
       </section>
 
-      <section class="governor-preview" aria-labelledby="governor-preview-title">
+      <section class="campaign-video" id="campaign-video" aria-labelledby="campaign-video-title">
+        <div class="campaign-video-heading wow fadeInUp">
+          <div>
+            <div class="eyebrow">Campaign video</div>
+            <h2 id="campaign-video-title">Forward, together.</h2>
+          </div>
+          <p>Watch the campaign message and share in the vision for Cross River’s future.</p>
+        </div>
+        <div class="campaign-video-carousel wow fadeInUp" data-wow-delay="0.12s">
+          <div class="campaign-video-player">
+            <video
+              id="campaign-video-player"
+              controls
+              playsinline
+              preload="metadata"
+              poster="/campaign/campaign1.png"
+              aria-label="Campaign video 1 of 9"
+            >
+              <source src="/campaign/campaign1.mp4" type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
+          </div>
+          <div class="campaign-video-controls" aria-label="Campaign video navigation">
+            <span class="campaign-video-count" id="campaign-video-count" aria-live="polite">01 / 09</span>
+            <div class="campaign-video-arrows">
+              <button type="button" class="campaign-video-arrow" id="campaign-video-previous" aria-label="Previous campaign video" disabled>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.5 10h-12m5 5-5-5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="campaign-video-arrow" id="campaign-video-next" aria-label="Next campaign video">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="governor-preview" aria-labelledby="governor-preview-title" id="vision">
         <div class="governor-preview-inner">
           <div class="governor-preview-image wow fadeInLeft">
             <img
@@ -75,9 +114,9 @@ require __DIR__ . '/includes/head.php';
         </div>
       </section>
       <section class="campaign-break" aria-hidden="true">
-        <img src="/break3.jpg"/>
         <img src="/break1.jpg"/>
-        <img src="/break-f.png" class="float"/>
+        <img src="/break2.jpg"/>
+        <img src="/break-f.jpg?v=1" class="float"/>
       </section>
       <section class="campaign-gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="campaign-gallery-heading wow fadeInUp">
@@ -105,6 +144,15 @@ require __DIR__ . '/includes/head.php';
           </figure>
           <figure class="campaign-gallery-item wow fadeInUp" data-wow-delay="0.12s">
             <img src="/campaign/campaign12.png" alt="Governor Bassey Otu speaking at a press briefing" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="campaign-gallery-item wow fadeInUp" data-wow-delay="0.12s">
+            <img src="/campaign/campaign13.png" alt="Governor Bassey Otu speaking at a press briefing" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="campaign-gallery-item wow fadeInUp" data-wow-delay="0.12s">
+            <img src="/campaign/campaign15.png" alt="Governor Bassey Otu speaking at a press briefing" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="campaign-gallery-item wow fadeInUp" data-wow-delay="0.12s">
+            <img src="/campaign/campaign9.png" alt="Governor Bassey Otu speaking at a press briefing" loading="lazy" decoding="async" />
           </figure>
         </div>
       </section>
@@ -139,7 +187,7 @@ require __DIR__ . '/includes/head.php';
     </dialog>
 
     <script>
-      const campaignVideoUrl = "";
+      const campaignVideoUrl = "/campaign/campaign1.mp4";
       const hero = document.querySelector(".hero");
       const content = document.querySelector(".content");
       const film = document.querySelector(".film");
@@ -148,6 +196,46 @@ require __DIR__ . '/includes/head.php';
       const dialogInner = document.querySelector(".dialog-inner");
       const closeButton = document.querySelector(".close-dialog");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const campaignVideos = [
+        { src: "/campaign/campaign1.mp4", poster: "/campaign/campaign1.png" },
+        { src: "/campaign/campaign2.mp4", poster: "/campaign/campaign2.png" },
+        { src: "/campaign/Speaker 01 and Entrance of Dignitaries at the Cross River APC Campaign Council.mp4", poster: "/campaign/campaign8.png" },
+        { src: "/campaign/Speaker 02.mp4", poster: "/campaign/speaker2.png" },
+        { src: "/campaign/Speaker 03.mp4", poster: "/campaign/campaign15.png" },
+        { src: "/campaign/Speaker 04.mp4", poster: "/campaign/speaker4.png" },
+        { src: "/campaign/Speaker 05.mp4", poster: "/campaign/speaker5.png" },
+        { src: "/campaign/Speaker 06.mp4", poster: "/campaign/campaign6.png" },
+        { src: "/campaign/Speaker 07.mp4", poster: "/campaign/speaker7.png" },
+      ];
+      const carouselVideo = document.querySelector("#campaign-video-player");
+      const videoCount = document.querySelector("#campaign-video-count");
+      const previousVideoButton = document.querySelector("#campaign-video-previous");
+      const nextVideoButton = document.querySelector("#campaign-video-next");
+      let activeCampaignVideo = 0;
+
+      function showCampaignVideo(index) {
+        activeCampaignVideo = index;
+        const campaignVideo = campaignVideos[activeCampaignVideo];
+        carouselVideo.pause();
+        carouselVideo.src = campaignVideo.src;
+        carouselVideo.poster = campaignVideo.poster;
+        carouselVideo.setAttribute(
+          "aria-label",
+          `Campaign video ${activeCampaignVideo + 1} of ${campaignVideos.length}`
+        );
+        carouselVideo.load();
+        videoCount.textContent = `${String(activeCampaignVideo + 1).padStart(2, "0")} / ${String(campaignVideos.length).padStart(2, "0")}`;
+        previousVideoButton.disabled = activeCampaignVideo === 0;
+        nextVideoButton.disabled = activeCampaignVideo === campaignVideos.length - 1;
+      }
+
+      previousVideoButton.addEventListener("click", () => {
+        if (activeCampaignVideo > 0) showCampaignVideo(activeCampaignVideo - 1);
+      });
+
+      nextVideoButton.addEventListener("click", () => {
+        if (activeCampaignVideo < campaignVideos.length - 1) showCampaignVideo(activeCampaignVideo + 1);
+      });
 
       function updateParallax() {
         if (reducedMotion.matches || window.innerWidth <= 640) return;

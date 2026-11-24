@@ -3,7 +3,7 @@ $isAboutPage = basename($_SERVER['SCRIPT_NAME'] ?? '') === 'about.php';
 ?>
 <header class="topbar">
   <a class="brand" href="/" aria-label="Bassey Otu campaign home">
-  <img src="/logo.png" alt="Bassey Otu" width="140" />
+  <img src="/logo.png" alt="Bassey Otu" width="120" />
   </a>
   <nav class="nav" aria-label="Main navigation">
     <a href="/#story">Our story</a>
