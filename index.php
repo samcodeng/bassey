@@ -6,48 +6,13 @@ $pageBodyClass = 'home-page';
 require __DIR__ . '/includes/head.php';
 ?>
     <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="grain" aria-hidden="true"></div>
-        <?php require __DIR__ . '/includes/header.php'; ?>
-
-        <div class="hero-grid">
-
-          <div class="content wow fadeInUp">
-            <div class="eyebrow">Leadership with purpose</div>
-            <h1 id="hero-title">A future<br />we build <span>together.</span></h1>
-            <p class="intro">
-              Strong communities. Opportunity for every generation. A future shaped by the people who call Cross River home.
-            </p>
-            <div class="actions">
-              <a class="primary-action" href="mailto:hello@basseyotu.org">
-                Join the movement
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-              <a class="text-action" href="#vision">Discover the vision</a>
-            </div>
-          </div>
-
-          <article class="film wow fadeInUp" id="film" aria-label="Campaign film" data-wow-delay="0.15s">
-            <div class="film-topline">The campaign film</div>
-            <div class="film-meta">A message from Bassey</div>
-            <button class="play-button" type="button" aria-label="Play the campaign film">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor" />
-              </svg>
-            </button>
-            <div class="film-title">
-              <small>Our vision for Cross River</small>
-              <h2>Forward, together.</h2>
-            </div>
-          </article>
-        </div>
-
-        <div class="side-note" aria-hidden="true">Cross River State · Nigeria</div>
-        <?php require __DIR__ . '/includes/footer.php'; ?>
+      <?php require __DIR__ . '/includes/header.php'; ?>
+      <section class="campaign-break" aria-hidden="true">
+        <img src="/break1.jpg"/>
+        <img src="/break2.jpg"/>
+        <img src="/break-f.jpg?v=1" class="float"/>
+        <h1>Tinubu, Otu<br> for 2027 Guaranteed</h1>
       </section>
-
       <section class="campaign-video" id="campaign-video" aria-labelledby="campaign-video-title">
         <div class="campaign-video-heading wow fadeInUp">
           <div>
@@ -69,6 +34,11 @@ require __DIR__ . '/includes/head.php';
               <source src="/campaign/campaign1.mp4" type="video/mp4" />
               Your browser does not support the video element.
             </video>
+            <button type="button" class="campaign-video-play-button" aria-label="Play campaign video">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor" />
+              </svg>
+            </button>
           </div>
           <div class="campaign-video-controls" aria-label="Campaign video navigation">
             <span class="campaign-video-count" id="campaign-video-count" aria-live="polite">01 / 09</span>
@@ -113,11 +83,6 @@ require __DIR__ . '/includes/head.php';
           </div>
         </div>
       </section>
-      <section class="campaign-break" aria-hidden="true">
-        <img src="/break1.jpg"/>
-        <img src="/break2.jpg"/>
-        <img src="/break-f.jpg?v=1" class="float"/>
-      </section>
       <section class="campaign-gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="campaign-gallery-heading wow fadeInUp">
           <div>
@@ -127,6 +92,9 @@ require __DIR__ . '/includes/head.php';
           <p>Scenes of connection, service, and shared ambition from across the state.</p>
         </div>
         <div class="campaign-gallery-grid">
+          <figure class="campaign-gallery-item wow fadeInUp">
+            <img src="/campaign0.jpeg" alt="Governor Bassey Otu at a campaign gathering" loading="lazy" decoding="async" />
+          </figure>
           <figure class="campaign-gallery-item wow fadeInUp">
             <img src="/campaign/campaign1.png" alt="Governor Bassey Otu at a campaign gathering" loading="lazy" decoding="async" />
           </figure>
@@ -208,10 +176,29 @@ require __DIR__ . '/includes/head.php';
         { src: "/campaign/Speaker 07.mp4", poster: "/campaign/speaker7.png" },
       ];
       const carouselVideo = document.querySelector("#campaign-video-player");
+      const campaignVideoPlayButton = document.querySelector(".campaign-video-play-button");
       const videoCount = document.querySelector("#campaign-video-count");
       const previousVideoButton = document.querySelector("#campaign-video-previous");
       const nextVideoButton = document.querySelector("#campaign-video-next");
       let activeCampaignVideo = 0;
+
+      campaignVideoPlayButton.addEventListener("click", () => {
+        carouselVideo.play().catch((error) => {
+          console.error("Unable to play campaign video.", error);
+        });
+      });
+
+      carouselVideo.addEventListener("play", () => {
+        campaignVideoPlayButton.hidden = true;
+      });
+
+      carouselVideo.addEventListener("pause", () => {
+        campaignVideoPlayButton.hidden = false;
+      });
+
+      carouselVideo.addEventListener("ended", () => {
+        campaignVideoPlayButton.hidden = false;
+      });
 
       function showCampaignVideo(index) {
         activeCampaignVideo = index;

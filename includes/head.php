@@ -12,7 +12,7 @@
       document.documentElement.classList.add("has-scroll-reveal");
     </script>
     <link rel="stylesheet" href="/assets/vendor/animate.min.css" />
-    <link rel="stylesheet" href="/styles.css?v=1.1.3.3" />
+    <link rel="stylesheet" href="/styles.css?v=1.1.3.4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
